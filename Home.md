@@ -11,7 +11,34 @@ wget -m -np http://idb.ub.uni-tuebingen.de/OCR-BW/GTDEFraktur/19C1800-1920/
 
 ## Training with Calamari
 
-That's still to be done.
+### Installation of Calamari
+
+Calamari must be installed from the GitHub sources and requires a patch to allow newer versions of TensorFlow.
+Those newer versions are needed to support Python 3.9.
+
+### Training process
+
+A first try did not work:
+
+```
+find * -name "*.tif" >list.files
+# Either ...
+time calamari-cross-fold-train --best_models_dir frak-ubtue --device.gpus 0 --trainer.random_seed 0 --train PageXML --train.images list.files
+# ... or
+for i in 1 2 3 4; do (nohup time calamari-cross-fold-train --best_models_dir frak-ubtue --device.gpus 0 --trainer.random_seed 0 --single_fold $i --train.images list.files | tee train-$i.log); done
+```
+
+Nor did training with all PAGE files work:
+
+```
+calamari-train --trainer.random_seed 0 --train PageXML --train.images list.files
+```
+
+Training works with `zpk_1838_01/zpk_1838_01/page/zpk_1838_01_0033.tif` removed from the list of files.
+
+```
+calamari-train --device.gpus 0 --trainer.gen SplitTrain --trainer.gen.validation_split_ratio=0.1 --trainer.random_seed 0 --train PageXML --train.images list.files
+```
 
 ## Training with Kraken
 
