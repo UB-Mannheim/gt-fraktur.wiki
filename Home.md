@@ -19,7 +19,7 @@ Training was done with the PAGE files from this repository.
 The image files had to be copied to their corresponding PAGE files for this training.
 All ground truth data was split automatically into a training set (90 % of the data) and a validation set (10 % of the data).
 
-The best model up to now achieved a recognition rate of 0.9853 (CER 1,47 %) after 40 epochs and about 11:20 h of training.
+The best model up to now achieved a recognition rate of 0.9853 (CER 1,47 %) after 40 epochs and about 11:20 h of training (17 minutes per epoch) on an OCR server with an AMD EPYC 7413 24-core processor and a GPU (NVIDIA RTX A5000).
 
 ```
 (venv) stweil@ocr-02:~/src/github/ubtue/gt-fraktur$ source ~/src/github/OCR-D/ocrd_all/venv/bin/activate                                                                        
