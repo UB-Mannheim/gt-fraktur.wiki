@@ -34,7 +34,7 @@ Training was done with the PAGE files from this repository.
 The image files had to be copied to their corresponding PAGE files for this training.
 All ground truth data was split automatically into a training set (90 % of the data) and a validation set (10 % of the data).
 
-The best model up to now achieved a recognition rate of 0.9853 (CER 1,47 %) after 40 epochs and about 11:20 h of training (17 minutes per epoch) on an OCR server with an AMD EPYC 7413 24-core processor and a GPU (NVIDIA RTX A5000).
+After 40 epochs and about 11:20 h of training (17 minutes per epoch) on an OCR server with an AMD EPYC 7413 24-core processor and a GPU (NVIDIA RTX A5000) the best model achieved a recognition rate of 0.9853 (CER 1.47 %). The training stopped after 60 epochs, the best model from epoch 51 has CER 1.44 %.
 
 ```
 (venv) stweil@ocr-02:~/src/github/ubtue/gt-fraktur$ source ~/src/github/OCR-D/ocrd_all/venv/bin/activate                                                                        
@@ -141,7 +141,25 @@ stage 45/∞  [####################################]  13104/13104          Accur
 stage 46/∞  [####################################]  13104/13104          Accuracy report (46) 0.9847 80401 1231
 stage 47/∞  [####################################]  13104/13104          Accuracy report (47) 0.9848 80401 1224
 stage 48/∞  [####################################]  13104/13104          Accuracy report (48) 0.9850 80401 1202
-stage 49/∞  [###################-----------------]  7097/13104  00:07:47 
+stage 49/∞  [####################################]  13104/13104          Accuracy report (49) 0.9852 80401 1188
+stage 50/∞  [####################################]  13104/13104          Accuracy report (50) 0.9850 80401 1204
+stage 51/∞  [####################################]  13104/13104          Accuracy report (51) 0.9857 80401 1153
+stage 52/∞  [####################################]  13104/13104          Accuracy report (52) 0.9847 80401 1233
+stage 53/∞  [####################################]  13104/13104          Accuracy report (53) 0.9845 80401 1246
+stage 54/∞  [####################################]  13104/13104          Accuracy report (54) 0.9851 80401 1201
+stage 55/∞  [####################################]  13104/13104          Accuracy report (55) 0.9850 80401 1203
+stage 56/∞  [####################################]  13104/13104          Accuracy report (56) 0.9850 80401 1209
+stage 57/∞  [####################################]  13104/13104          Accuracy report (57) 0.9853 80401 1181
+stage 58/∞  [####################################]  13104/13104          Accuracy report (58) 0.9853 80401 1180
+stage 59/∞  [####################################]  13104/13104          Accuracy report (59) 0.9849 80401 1211
+stage 60/∞  [####################################]  13104/13104          Accuracy report (60) 0.9854 80401 1173
+
+Moving best model frak-ubtue_51.mlmodel (0.9856593608856201) to frak-ubtue_best.mlmodel
+
+real    1038m24.259s
+user    1340m42.743s
+sys     135m3.605s
+
 ```
 
 ## Training with Tesseract
