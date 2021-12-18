@@ -9,6 +9,10 @@ Get the ZIP files with the required images from UB Tübingen:
 wget -m -np http://idb.ub.uni-tuebingen.de/OCR-BW/GTDEFraktur/19C1800-1920/
 ```
 
+Then unpack the ZIP files and copy the extracted image files to their corresponding PAGE files.
+
+All training was run on the current stable version ("bullseye") of Debian GNU Linux.
+
 ## Training with Calamari
 
 ### Installation of Calamari
