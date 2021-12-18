@@ -44,6 +44,45 @@ Training works with `zpk_1838_01/zpk_1838_01/page/zpk_1838_01_0033.tif` removed 
 calamari-train --device.gpus 0 --trainer.gen SplitTrain --trainer.gen.validation_split_ratio=0.1 --trainer.random_seed 0 --train PageXML --train.images list.files
 ```
 
+It is also possible to train an ensemble of models:
+
+```
+time calamari-cross-fold-train --best_models_dir frak-ubtue --device.gpus 0 --trainer.random_seed 0 --train PageXML --train.images list.files
+
+INFO     2021-12-18 20:33:46,278 calamari_ocr.scripts.cross_fol: Running cross fold train with params
+INFO     2021-12-18 20:33:46,345 calamari_ocr.scripts.cross_fol: {
+  "trainer": {
+    "epochs": 100,
+    "current_epoch": 0,
+    "samples_per_epoch": -1,
+[...]
+  "single_fold": [],
+  "visible_gpus": null,
+  "__cls__": "calamari_ocr.ocr.training.cross_fold_trainer:CrossFoldTrainerParams"
+}
+[...]
+INFO     2021-12-18 21:40:37,918                         FOLD 0: INFO     2021-12-18 21:40:37,897 tfaip.trainer.callbacks.earlys: Early stopping progressed. (remaining iteration wit
+hout improvement: 1)
+INFO     2021-12-18 21:40:37,920                         FOLD 0: INFO     2021-12-18 21:40:37,897 tfaip.trainer.callbacks.earlys: No better value of val_CER = 0.02076861821115017 fo
+und. Keeping best = 0.020528519526124
+INFO     2021-12-18 21:40:37,920                         FOLD 0: INFO     2021-12-18 21:40:37,897 tfaip.trainer.callbacks.earlys: Early stopping. Reached number of maximum iterations without improvement (5 = 5
+INFO     2021-12-18 21:40:37,920                         FOLD 0: INFO     2021-12-18 21:40:37,902 tfaip.trainer.callbacks.logger: Results of epoch   44 CER: 0.0110 - ctc-loss: 1.9439 - loss: 1.9439 - loss/mean_epoch: 1.9439 - val_CER: 0.0208 - val_ctc-loss: 5.5033 - val_loss: 5.5033 - val_loss/mean_epoch: 5.5033
+INFO     2021-12-18 21:40:37,920                         FOLD 0: INFO     2021-12-18 21:40:37,903 tfaip.trainer.callbacks.benchm: Benchmark results:
+INFO     2021-12-18 21:40:37,921                         FOLD 0: +-----------------+-----------------------+-----------------------+------------------------+-----------------------+-----------------------+------------------------+
+INFO     2021-12-18 21:40:37,921                         FOLD 0: |    Benchmark    |      Train Total      |      Train Batch      |      Train Sample      |       Test Total      |       Test Batch      |      Test Sample       |
+INFO     2021-12-18 21:40:37,921                         FOLD 0: +-----------------+-----------------------+-----------------------+------------------------+-----------------------+-----------------------+------------------------+
+INFO     2021-12-18 21:40:37,923                         FOLD 0: |    AVG Count    |           1           |         29260         |         117260         |           1           |         29260         |         117260         |
+INFO     2021-12-18 21:40:37,927                         FOLD 0: |   AVG Time Per  |   3934.3366692066193  | 3.998256674485532e-06 | 2.4895424432123233e-07 |   3934.3366692066193  | 3.998256674485532e-06 | 2.4895424432123233e-07 |
+INFO     2021-12-18 21:40:37,933                         FOLD 0: |  AVG Per Second | 0.0002541724524560466 |   250109.00535260738  |   4016802.3755789967   | 0.0002541724524560466 |   250109.00535260738  |   4016802.3755789967   |
+INFO     2021-12-18 21:40:37,948                         FOLD 0: |    Last Count   |           1           |          665          |          2665          |           1           |          167          |          2665          |
+INFO     2021-12-18 21:40:37,955                         FOLD 0: |  Last Time Per  |   32.59073257446289   |  0.04285941733453507  |  0.01069475141743558   |   4.012605905532837   |  0.023330402945330043 | 0.0014619802220901003  |
+INFO     2021-12-18 21:40:37,956                         FOLD 0: | Last Per Second |  0.030683569254395027 |   23.332095072469045  |   93.50380957613534    |  0.24921460605466791  |   42.86252587849822   |    684.003781234717    |
+INFO     2021-12-18 21:40:37,961                         FOLD 0: +-----------------+-----------------------+-----------------------+------------------------+-----------------------+-----------------------+------------------------+
+INFO     2021-12-18 21:40:38,163                         FOLD 0: INFO     2021-12-18 21:40:38,096 calamari_ocr.ocr.training.trai: Training finished
+28698.84user 1494.97system 1:07:06elapsed 749%CPU (0avgtext+0avgdata 7277484maxresident)k
+8inputs+12234824outputs (107major+13065975minor)pagefaults 0swaps
+```
+
 ## Training with Kraken
 
 ### Installation of Kraken
