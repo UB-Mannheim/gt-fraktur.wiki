@@ -1,6 +1,6 @@
 Welcome to the gt-fraktur wiki!
 
-# Training
+# Training with gt-fraktur
 
 The images which are needed for the training are not part of this repository.
 Get the ZIP files with the required images from UB Tübingen:
@@ -17,8 +17,9 @@ That's still to be done.
 
 Training was done with the PAGE files from this repository.
 The image files had to be copied to their corresponding PAGE files for this training.
+All ground truth data was split automatically into a training set (90 % of the data) and a validation set (10 % of the data).
 
-The best model up to now hat a recognition rate of 0.9853 (CER 1,47 %) after 40 epochs and about 11:20 h of training.
+The best model up to now achieved a recognition rate of 0.9853 (CER 1,47 %) after 40 epochs and about 11:20 h of training.
 
 ```
 (venv) stweil@ocr-02:~/src/github/ubtue/gt-fraktur$ source ~/src/github/OCR-D/ocrd_all/venv/bin/activate                                                                        
