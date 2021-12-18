@@ -37,9 +37,10 @@ All ground truth data was split automatically into a training set (90 % of the d
 After 40 epochs and about 11:20 h of training (17 minutes per epoch) on an OCR server with an AMD EPYC 7413 24-core processor and a GPU (NVIDIA RTX A5000) the best model achieved a recognition rate of 0.9853 (CER 1.47 %). The training stopped after 60 epochs, the best model from epoch 51 has CER 1.44 %.
 
 ```
-(venv) stweil@ocr-02:~/src/github/ubtue/gt-fraktur$ source ~/src/github/OCR-D/ocrd_all/venv/bin/activate                                                                        
+(venv) stweil@ocr-02:~/src/github/ubtue/gt-fraktur$ source ~/src/github/OCR-D/ocrd_all/venv/bin/activate
+(venv) stweil@ocr-02:~/src/github/ubtue/gt-fraktur$ find * -name "*xml"|grep page >list.train
 (venv) stweil@ocr-02:~/src/github/ubtue/gt-fraktur$ time nice ketos train -f page -t list.train -o frak-ubtue -d cuda:0 --preload --threads 24 --lag 20 -r 0.0001 -B 1 -w 0 -s '[1,12
-0,0,1 Cr3,13,32 Do0.1,2 Mp2,2 Cr3,13,32 Do0.1,2 Mp2,2 Cr3,9,64 Do0.1,2 Mp2,2 Cr3,9,64 Do0.1,2 S1(1x0)1,3 Lbx200 Do0.1,2 Lbx200 Do.1,2 Lbx200 Do]'                                    
+0,0,1 Cr3,13,32 Do0.1,2 Mp2,2 Cr3,13,32 Do0.1,2 Mp2,2 Cr3,9,64 Do0.1,2 Mp2,2 Cr3,9,64 Do0.1,2 S1(1x0)1,3 Lbx200 Do0.1,2 Lbx200 Do.1,2 Lbx200 Do]'
 WARNING:root:Torch version 1.11.0.dev20211217+cu113 has not been tested with coremltools. You may run into unexpected errors. Torch 1.9.1 is the most recent version that has been tested.
 Building training set  [###---------------------------------]  1255/13152  00:09:31[62.0356] Text line "" is empty after transformations 
 [62.0358] Text line "" is empty after transformations 
