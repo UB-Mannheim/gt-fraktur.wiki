@@ -15,6 +15,21 @@ That's still to be done.
 
 ## Training with Kraken
 
+### Installation of Kraken
+
+```
+# Create a virtual Python environment.
+python3 -m venv venv
+# Activate the virtual Python environment.
+source venv/bin/activate
+# Install kraken.
+pip install kraken
+# RTX A5000 needs a very recent version of torch.
+pip install --pre --upgrade -f https://download.pytorch.org/whl/nightly/cu113/torch_nightly.html torchvision torch
+```
+
+### Training process
+
 Training was done with the PAGE files from this repository.
 The image files had to be copied to their corresponding PAGE files for this training.
 All ground truth data was split automatically into a training set (90 % of the data) and a validation set (10 % of the data).
